@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-voice-call"
-version = "2.5.0"
-description = "Zero-dependency full-duplex AI voice calling station with Edge-TTS/Kokoro/espeak synthesis and post-call debriefs."
+version = "2.6.0"
+description = "Zero-dependency local-first AI voice calling station (Kokoro / Piper / espeak-ng), persisted call debriefs, and JSON-RPC 2.0 stdio MCP server."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [
-  {name = "1nc0gn30 • NullAI", email = "1nc0gn30@users.noreply.github.com"}
+  {name = "Neal Frazier Tech (@1nc0gn30) • NullAI Platform", email = "1nc0gn30@users.noreply.github.com"}
 ]
 dependencies = []
 
