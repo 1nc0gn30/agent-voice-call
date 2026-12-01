@@ -1,4 +1,4 @@
-# Agent Voice Call (`v2.6.0`)
+# Agent Voice Call (`v2.7.0`)
 
 ![Agent Voice Call Hero Banner](assets/hero-banner.svg)
 
@@ -115,7 +115,7 @@ All `POST` and `/api/*` endpoints enforce loopback `Host` and `Origin` validatio
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET`, `HEAD` | `/`, `/call` | Dual-theme browser voice cockpit (`?theme=light\|dark&embed=1`) |
-| `GET`, `HEAD` | `/health`, `/status`, `/api/stats` | Health, version `2.6.0`, `tts_engine`, `local_first_tts`, `active_sessions`, `debrief_count` |
+| `GET`, `HEAD` | `/health`, `/status`, `/api/stats` | Health, version `2.7.0`, `tts_engine`, `local_first_tts`, `active_sessions`, `debrief_count` |
 | `GET` | `/api/voices` | All 6 voice personas and active TTS capabilities |
 | `GET` | `/api/call/session?token=<tok>` | Read-only token validation (`401`/`404` if missing/invalid — never mints sessions) |
 | `GET` | `/api/call/history?limit=20` | Recent locally persisted call debriefs |

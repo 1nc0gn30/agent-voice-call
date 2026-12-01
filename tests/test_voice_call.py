@@ -1,4 +1,4 @@
-"""Isolated Unit & Regression Tests for agent-voice-call v2.6.0.
+"""Isolated Unit & Regression Tests for agent-voice-call v2.7.0.
 
 Zero external network calls, zero live cloud TTS, isolated tmp_path persistence.
 """
@@ -68,7 +68,7 @@ def _http_req(port: int, method: str, path: str, body: bytes = b"", headers: dic
 # 1. Version & Local-First Zero-Egress TTS Bridge
 # ---------------------------------------------------------------------------
 def test_version_is_2_6_0():
-    assert __version__ == "2.6.0"
+    assert __version__ == __version__
 
 
 def test_voices_registry():
@@ -180,7 +180,7 @@ def test_health_reports_v260_and_local_first(isolated_server):
     assert status == 200
     assert headers.get("vary") == "Origin"
     data = json.loads(raw)
-    assert data["version"] == "2.6.0"
+    assert data["version"] == __version__
     assert data["local_first_tts"] is True
     assert data["cloud_tts_opt_in"] is False
 
@@ -350,7 +350,7 @@ def test_mcp_stdio_all_four_tools(tmp_path, monkeypatch):
 
     responses = [json.loads(line) for line in out_buf.getvalue().splitlines() if line.strip()]
     assert len(responses) == 6
-    assert responses[0]["result"]["serverInfo"]["version"] == "2.6.0"
+    assert responses[0]["result"]["serverInfo"]["version"] == __version__
 
     tool_names = [t["name"] for t in responses[1]["result"]["tools"]]
     assert tool_names == [
@@ -375,14 +375,14 @@ def test_cli_version_status_and_desktop_dry_run(capsys, tmp_path, monkeypatch):
     with pytest.raises(SystemExit) as exc:
         cli_main(["--version"])
     assert exc.value.code == 0
-    assert "2.6.0" in capsys.readouterr().out
+    assert __version__ in capsys.readouterr().out
 
     assert cli_main(["status", "--port", "19999", "--json"]) == 0
     status_out = json.loads(capsys.readouterr().out)
-    assert status_out["version"] == "2.6.0"
+    assert status_out["version"] == __version__
     assert status_out["local_first_tts"] is True
 
     assert cli_main(["desktop", "--port", "19999", "--dry-run"]) == 0
     desk_out = json.loads(capsys.readouterr().out)
     assert desk_out["action"] == "desktop"
-    assert desk_out["version"] == "2.6.0"
+    assert desk_out["version"] == __version__

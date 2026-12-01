@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Voice Call v2.6.0 • Local-First AI Voice Station</title>
+  <title>Agent Voice Call v2.7.0 • Local-First AI Voice Station</title>
   <meta name="description" content="Zero-dependency local-first AI voice calling workstation on 127.0.0.1:8114 with Kokoro/Piper/espeak-ng TTS, 6 voice personas, persisted local debriefs, and JSON-RPC 2.0 stdio MCP.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://call.nullai.tech/">
 
   <!-- OpenGraph & Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Agent Voice Call v2.6.0 • Local-First AI Voice Station">
+  <meta property="og:title" content="Agent Voice Call v2.7.0 • Local-First AI Voice Station">
   <meta property="og:description" content="Local-first Python voice calling station (:8114) with offline TTS synthesis, local Ollama dialogue, persisted transcripts, and 4-tool stdio MCP server.">
   <meta property="og:url" content="https://call.nullai.tech/">
   <meta property="og:image" content="https://call.nullai.tech/og-banner.jpg">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Agent Voice Call v2.6.0 • Local-First AI Voice Station">
+  <meta name="twitter:title" content="Agent Voice Call v2.7.0 • Local-First AI Voice Station">
   <meta name="twitter:description" content="Local-first Python voice calling station (:8114) with offline TTS synthesis, local Ollama dialogue, persisted transcripts, and 4-tool stdio MCP server.">
   <meta name="twitter:image" content="https://call.nullai.tech/og-banner.jpg">
 
@@ -31,7 +31,7 @@
       {
         "@type": "WebApplication",
         "name": "Agent Voice Call",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://call.nullai.tech/",
         "applicationCategory": "CommunicationApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -115,7 +115,7 @@
       <div class="brand-cluster">
         <div class="brand-title-row">
           <span class="brand-title">Agent Voice Call</span>
-          <span class="version-badge">v2.6.0</span>
+          <span class="version-badge">v2.7.0</span>
         </div>
         <div class="live-pill" aria-live="polite">
           <span class="live-dot" aria-hidden="true"></span>
@@ -226,6 +226,7 @@
             <h3 class="pane-subtitle">Persisted Local Debriefs</h3>
             <span class="history-count-tag" id="debriefCountTag">0 saved</span>
           </div>
+          <div id="debriefDigest" role="status" style="font-family:var(--font-mono,ui-monospace,monospace);font-size:11.5px;color:var(--text-muted,#8a8fa0);margin:2px 0 8px;"></div>
           <div class="debrief-list" id="debriefList">
             <p class="debrief-empty">Completed calls are saved locally (0600) to ~/.local/share/zoth/voice_calls/debriefs.jsonl.</p>
           </div>

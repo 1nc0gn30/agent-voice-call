@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executable CLI wrapper for Agent Voice Call Station (v2.6.0).
+"""Executable CLI wrapper for Agent Voice Call Station (v2.7.0).
 
 Probes /opt/agent-voice-call, repo-relative src, and ~/NullAITech/agent-voice-call
 dynamically without hardcoded user home paths.

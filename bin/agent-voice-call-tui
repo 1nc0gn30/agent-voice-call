@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agent Voice Call — Live Voice Cockpit TUI (v2.6.0).
+"""Agent Voice Call — Live Voice Cockpit TUI (v2.7.0).
 
 Polls real loopback telemetry from 127.0.0.1:8114 (/health + /api/call/history).
 Zero fabricated sine-wave metrics or placeholder audio LUFS values.
@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 
 
 def _fetch_json(url: str, timeout: float = 1.5) -> Optional[Dict[str, Any]]:

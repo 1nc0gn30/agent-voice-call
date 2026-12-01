@@ -38,6 +38,41 @@ class SessionLimitError(RuntimeError):
     """Raised when active session cap is reached."""
 
 
+def debrief_digest(debriefs: Any) -> Dict[str, Any]:
+    """Aggregate persisted call debriefs into talk-time / turns / voice stats.
+
+    Reads ``duration_sec``, ``total_turns``, ``user_words`` and ``voice``
+    per entry; missing or malformed entries degrade to neutral defaults
+    instead of raising.
+    """
+    items = [d for d in (debriefs or []) if isinstance(d, dict)] if isinstance(debriefs, list) else []
+    talk = turns = words = 0.0
+    voices: Dict[str, int] = {}
+    for d in items:
+        for key in ("duration_sec", "total_turns", "user_words"):
+            try:
+                v = float(d.get(key) or 0)
+            except (TypeError, ValueError):
+                v = 0.0
+            if key == "duration_sec":
+                talk += max(0.0, v)
+            elif key == "total_turns":
+                turns += max(0.0, v)
+            else:
+                words += max(0.0, v)
+        v = str(d.get("voice") or "azoth").lower()
+        voices[v] = voices.get(v, 0) + 1
+    top = sorted(voices.items(), key=lambda kv: (-kv[1], kv[0]))
+    return {
+        "call_count": len(items),
+        "talk_seconds": round(talk, 1),
+        "total_turns": int(turns),
+        "total_words": int(words),
+        "top_voice": top[0][0] if top else "—",
+        "top_voice_calls": top[0][1] if top else 0,
+    }
+
+
 def resolve_data_dir(explicit_dir: Optional[Path] = None) -> Path:
     """Resolve persistent local data directory (overridable via VOICE_CALL_DATA_DIR)."""
     if explicit_dir is not None:

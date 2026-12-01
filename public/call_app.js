@@ -1,5 +1,5 @@
 /**
- * Agent Voice Call v2.6.0 — Local-First Voice Cockpit Client
+ * Agent Voice Call v2.7.0 — Local-First Voice Cockpit Client
  * - Zero DOM XSS (strict createElement + textContent rendering)
  * - Lazy Web Speech API initialization on #btnMic click (works without join overlay)
  * - Dual-Theme Editorial Ivory Light + Obsidian Dark canvas synchronization
@@ -727,6 +727,7 @@
       if (elDebriefCountTag) {
         elDebriefCountTag.textContent = `${items.length} saved`;
       }
+      renderDebriefDigest(items);
       elDebriefList.textContent = '';
       if (items.length === 0) {
         const emptyP = document.createElement('p');
@@ -747,6 +748,31 @@
         elDebriefList.appendChild(row);
       });
     } catch (_e) {}
+  }
+
+  function summarizeDebriefs(list) {
+    const items = Array.isArray(list) ? list.filter((d) => d && typeof d === 'object') : [];
+    let talk = 0, turns = 0, words = 0;
+    const voices = {};
+    for (const d of items) {
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+      talk += num(d.duration_sec);
+      turns += Math.floor(num(d.total_turns));
+      words += Math.floor(num(d.user_words));
+      const v = String(d.voice || 'azoth').toLowerCase();
+      voices[v] = (voices[v] || 0) + 1;
+    }
+    const top = Object.entries(voices).sort((a, b) => b[1] - a[1])[0];
+    return { n: items.length, talk: Math.round(talk * 10) / 10, turns, words, top: top ? top[0] : '—', topN: top ? top[1] : 0 };
+  }
+
+  function renderDebriefDigest(items) {
+    const el = document.getElementById('debriefDigest');
+    if (!el) return;
+    const s = summarizeDebriefs(items);
+    el.textContent = s.n
+      ? `DIGEST ▸ ${s.n} calls · ${s.talk}s talk · ${s.turns} turns · ${s.words} words · top voice ${s.top} ×${s.topN}`
+      : '';
   }
 
   async function refreshHealthMeta() {
