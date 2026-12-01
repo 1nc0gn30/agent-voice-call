@@ -3,5 +3,5 @@
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform.
 """
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"
 __all__ = ["__version__"]

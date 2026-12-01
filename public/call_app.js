@@ -1,5 +1,5 @@
 /**
- * Agent Voice Call v2.7.0 — Local-First Voice Cockpit Client
+ * Agent Voice Call v2.8.0 — Local-First Voice Cockpit Client
  * - Zero DOM XSS (strict createElement + textContent rendering)
  * - Lazy Web Speech API initialization on #btnMic click (works without join overlay)
  * - Dual-Theme Editorial Ivory Light + Obsidian Dark canvas synchronization
@@ -33,6 +33,7 @@
   const elLblVoice = document.getElementById('lblVoice');
   const elBtnEndCall = document.getElementById('btnEndCall');
   const elBtnTestSpeaker = document.getElementById('btnTestSpeaker');
+  const elBtnShareStation = document.getElementById('btnShareStation');
   const elBtnThemeToggle = document.getElementById('btnThemeToggle');
   const elLblTheme = document.getElementById('lblTheme');
   const elUnmuteBanner = document.getElementById('unmuteBanner');
@@ -143,6 +144,52 @@
         btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
       });
     }
+  }
+
+  // --- Shareable Station Links (?voice=) — one-shot, allowlist-validated ---
+  let __voiceLinkConsumed = false;
+
+  function applyVoiceFromURL() {
+    if (__voiceLinkConsumed) return;
+    __voiceLinkConsumed = true;
+    const v = (urlParams.get('voice') || '').toLowerCase();
+    if (!voicesList.includes(v) || v === currentVoice) return;
+    setActiveVoiceUI(v);
+    const vLabel = v.charAt(0).toUpperCase() + v.slice(1);
+    if (elLiveAgentText) {
+      elLiveAgentText.textContent = `"Station link opened voice persona ${vLabel}. Ready."`;
+    }
+  }
+
+  function flashStatus(msg, restoreMs = 2200) {
+    if (!elStatus) return;
+    const prev = elStatus.textContent;
+    elStatus.textContent = msg;
+    setTimeout(() => { elStatus.textContent = prev; }, restoreMs);
+  }
+
+  function copyStationLink() {
+    const url = window.location.origin + window.location.pathname + '?voice=' + encodeURIComponent(currentVoice);
+    const done = () => flashStatus('STATION LINK COPIED');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(() => flashStatus('COPY BLOCKED'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (e) {
+        flashStatus('COPY BLOCKED');
+      }
+      ta.remove();
+    }
+  }
+
+  if (elBtnShareStation) {
+    elBtnShareStation.addEventListener('click', copyStationLink);
   }
 
   if (elPersonaGrid) {
@@ -982,6 +1029,7 @@
   async function initSession() {
     if (elChannel) elChannel.textContent = `${channel.toUpperCase()} BRIDGE`;
     setActiveVoiceUI(currentVoice);
+    applyVoiceFromURL();
     await refreshHealthMeta();
     if (isEmbedMode && !token) {
       // Lazy session creation in embed mode so viewing a Studio iframe never leaks idle sessions

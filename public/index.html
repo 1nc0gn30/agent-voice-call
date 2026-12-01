@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Voice Call v2.7.0 • Local-First AI Voice Station</title>
+  <title>Agent Voice Call v2.8.0 • Local-First AI Voice Station</title>
   <meta name="description" content="Zero-dependency local-first AI voice calling workstation on 127.0.0.1:8114 with Kokoro/Piper/espeak-ng TTS, 6 voice personas, persisted local debriefs, and JSON-RPC 2.0 stdio MCP.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://call.nullai.tech/">
 
   <!-- OpenGraph & Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Agent Voice Call v2.7.0 • Local-First AI Voice Station">
+  <meta property="og:title" content="Agent Voice Call v2.8.0 • Local-First AI Voice Station">
   <meta property="og:description" content="Local-first Python voice calling station (:8114) with offline TTS synthesis, local Ollama dialogue, persisted transcripts, and 4-tool stdio MCP server.">
   <meta property="og:url" content="https://call.nullai.tech/">
   <meta property="og:image" content="https://call.nullai.tech/og-banner.jpg">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
-  <meta name="twitter:title" content="Agent Voice Call v2.7.0 • Local-First AI Voice Station">
+  <meta name="twitter:title" content="Agent Voice Call v2.8.0 • Local-First AI Voice Station">
   <meta name="twitter:description" content="Local-first Python voice calling station (:8114) with offline TTS synthesis, local Ollama dialogue, persisted transcripts, and 4-tool stdio MCP server.">
   <meta name="twitter:image" content="https://call.nullai.tech/og-banner.jpg">
 
@@ -31,7 +31,7 @@
       {
         "@type": "WebApplication",
         "name": "Agent Voice Call",
-        "softwareVersion": "2.7.0",
+        "softwareVersion": "2.8.0",
         "url": "https://call.nullai.tech/",
         "applicationCategory": "CommunicationApplication",
         "operatingSystem": "Linux, macOS, Windows",
@@ -115,7 +115,7 @@
       <div class="brand-cluster">
         <div class="brand-title-row">
           <span class="brand-title">Agent Voice Call</span>
-          <span class="version-badge">v2.7.0</span>
+          <span class="version-badge">v2.8.0</span>
         </div>
         <div class="live-pill" aria-live="polite">
           <span class="live-dot" aria-hidden="true"></span>
@@ -133,6 +133,10 @@
         <button type="button" class="icon-action-btn" id="btnTestSpeaker" aria-label="Test speaker audio" title="Test speaker audio">
           <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span>Test</span>
+        </button>
+        <button type="button" class="icon-action-btn" id="btnShareStation" aria-label="Copy shareable station link" title="Copy shareable station link (?voice=)">
+          <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+          <span>Share</span>
         </button>
         <button type="button" class="icon-action-btn" id="btnThemeToggle" aria-label="Toggle Light and Dark theme" title="Toggle Light / Dark theme">
           <svg class="ui-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>

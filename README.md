@@ -1,4 +1,4 @@
-# Agent Voice Call (`v2.7.0`)
+# Agent Voice Call (`v2.8.0`)
 
 ![Agent Voice Call Hero Banner](assets/hero-banner.svg)
 
@@ -18,6 +18,7 @@
   3. **Tier 3 — Pure-Python PCM WAV Fallback**: Synthesizes a valid 24 kHz 16-bit mono RIFF/WAVE tone if no local TTS binary is installed.
   4. **Opt-In Cloud (`edge-tts`)**: Disabled by default. Only enabled if you explicitly set `ZOTH_ALLOW_CLOUD_TTS=1`.
 - **Six Voice Personas**: `azoth`, `ghostbyte`, `athena`, `mercury`, `kitsune`, and `chronos`.
+- **Shareable Station Links**: the Share control copies a `?voice=<persona>` URL that replays the exact persona on load (unknown values ignored, one-shot apply).
 - **Dual-Theme Browser Cockpit (`/`, `/call`)**: Editorial Ivory Light Mode and Obsidian Dark Mode (`?theme=light|dark`, `?embed=1`, header toggle), zero external font CDN requests, XSS-safe DOM rendering, lazy Web Speech API mic initialization, Web Audio API WAV playback, and live persisted debrief history.
 - **Hardened Loopback Security (`server.py`)**: Strict `Origin` and `Host` loopback allowlists (blocking port-suffix CSRF and DNS rebinding), `Vary: Origin`, `1 MiB` body cap (`413`), strict JSON object validation (`400`), `HEAD` 0-byte body compliance, `Path.resolve().is_relative_to()` static file containment, bounded active sessions (`MAX_ACTIVE_SESSIONS = 128` + idle TTL sweep), and read-only `GET /api/call/session`.
 - **Local Transcript Persistence (`call_engine.py`)**: Completed call debriefs are appended with `0600` file permissions to `~/.local/share/zoth/voice_calls/debriefs.jsonl` (overridable via `VOICE_CALL_DATA_DIR`).
@@ -115,7 +116,7 @@ All `POST` and `/api/*` endpoints enforce loopback `Host` and `Origin` validatio
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET`, `HEAD` | `/`, `/call` | Dual-theme browser voice cockpit (`?theme=light\|dark&embed=1`) |
-| `GET`, `HEAD` | `/health`, `/status`, `/api/stats` | Health, version `2.7.0`, `tts_engine`, `local_first_tts`, `active_sessions`, `debrief_count` |
+| `GET`, `HEAD` | `/health`, `/status`, `/api/stats` | Health, version `2.8.0`, `tts_engine`, `local_first_tts`, `active_sessions`, `debrief_count` |
 | `GET` | `/api/voices` | All 6 voice personas and active TTS capabilities |
 | `GET` | `/api/call/session?token=<tok>` | Read-only token validation (`401`/`404` if missing/invalid — never mints sessions) |
 | `GET` | `/api/call/history?limit=20` | Recent locally persisted call debriefs |

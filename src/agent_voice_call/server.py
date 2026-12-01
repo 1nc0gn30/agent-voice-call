@@ -129,7 +129,7 @@ class VoiceCallHandler(http.server.BaseHTTPRequestHandler):
         if is_html:
             self.send_header(
                 "Content-Security-Policy",
-                "frame-ancestors 'self' http://127.0.0.1:* http://localhost:* http://[::1]:* https://zoth.nullai.tech",
+                "frame-ancestors 'self' http://127.0.0.1:* http://localhost:* https://zoth.nullai.tech",
             )
 
     def _check_host_and_origin(self, require_local_origin: bool = True, head_only: bool = False) -> bool:
