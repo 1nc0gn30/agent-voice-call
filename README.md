@@ -1,32 +1,66 @@
-# Agent Voice Call (`v2.8.0`)
+<div align="center">
+
+# Agent Voice Call `v2.8.0`
+
+Local-first voice calling workstation: loopback REST daemon, browser cockpit, and stdio MCP server.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue?style=flat-square)](./pyproject.toml)
+[![Version 2.8.0](https://img.shields.io/badge/version-2.8.0-blue?style=flat-square)](./src/agent_voice_call/__init__.py)
+[![Local-first](https://img.shields.io/badge/egress-local--first-blue?style=flat-square)](./src/agent_voice_call/tts_bridge.py)
 
 ![Agent Voice Call Hero Banner](assets/hero-banner.svg)
 
-**Agent Voice Call** (`agent-voice-call`) is a zero-dependency Python 3.9+ local-first voice calling workstation, REST daemon (`127.0.0.1:8114`), live terminal monitor, and JSON-RPC 2.0 stdio MCP server. It pairs a dual-theme browser voice cockpit (Web Speech API / text input + Web Audio API playback) with a strict local-first TTS pipeline, local Ollama (`127.0.0.1:11434`) dialogue routing, and `0600`-permissioned local debrief persistence.
+</div>
+
+**Agent Voice Call** (`agent-voice-call`) is a zero-dependency Python 3.9+ local-first voice calling workstation, REST daemon (`127.0.0.1:8114`), live terminal monitor, and JSON-RPC 2.0 stdio MCP server. It pairs a dual-theme browser voice cockpit (Web Speech API / text input + Web Audio API playback) with a local-first TTS pipeline, local Ollama (`127.0.0.1:11434`) dialogue routing, and `0600`-permissioned local debrief persistence.
 
 - **Zoth Studio v2 Route**: [https://zoth.nullai.tech/tools/agent-voice-call](https://zoth.nullai.tech/tools/agent-voice-call)
 - **Repository**: [https://github.com/1nc0gn30/agent-voice-call](https://github.com/1nc0gn30/agent-voice-call)
 - **Default Loopback Endpoint**: `http://127.0.0.1:8114`
 
----
+| Daemon | TTS tiers | Voices | MCP tools |
+| :--- | :--- | :--- | :--- |
+| `127.0.0.1:8114` | 3 local + 1 opt-in cloud | 6 personas | 4 over stdio |
+
+## 30-Second Quickstart
+
+```bash
+git clone https://github.com/1nc0gn30/agent-voice-call.git
+cd agent-voice-call
+
+# Start the local loopback workstation on 127.0.0.1:8114
+python3 server.py --port 8114
+# (or: ./bin/agent-voice-call serve --port 8114)
+```
+
+Open `http://127.0.0.1:8114/` in your browser.
 
 ## What It Does
 
-- **Strict Local-First Zero-Egress TTS Pipeline (`tts_bridge.py`)**:
-  1. **Tier 1 — Local Kokoro (`127.0.0.1:9394/speak`)**: Local neural TTS daemon when online.
-  2. **Tier 2 — Local Offline `piper` / `espeak-ng`**: Local CLI synthesis with `--` argument isolation so leading-dash text never breaks parsing.
-  3. **Tier 3 — Pure-Python PCM WAV Fallback**: Synthesizes a valid 24 kHz 16-bit mono RIFF/WAVE tone if no local TTS binary is installed.
-  4. **Opt-In Cloud (`edge-tts`)**: Disabled by default. Only enabled if you explicitly set `ZOTH_ALLOW_CLOUD_TTS=1`.
-- **Six Voice Personas**: `azoth`, `ghostbyte`, `athena`, `mercury`, `kitsune`, and `chronos`.
-- **Shareable Station Links**: the Share control copies a `?voice=<persona>` URL that replays the exact persona on load (unknown values ignored, one-shot apply).
-- **Dual-Theme Browser Cockpit (`/`, `/call`)**: Editorial Ivory Light Mode and Obsidian Dark Mode (`?theme=light|dark`, `?embed=1`, header toggle), zero external font CDN requests, XSS-safe DOM rendering, lazy Web Speech API mic initialization, Web Audio API WAV playback, and live persisted debrief history.
-- **Hardened Loopback Security (`server.py`)**: Strict `Origin` and `Host` loopback allowlists (blocking port-suffix CSRF and DNS rebinding), `Vary: Origin`, `1 MiB` body cap (`413`), strict JSON object validation (`400`), `HEAD` 0-byte body compliance, `Path.resolve().is_relative_to()` static file containment, bounded active sessions (`MAX_ACTIVE_SESSIONS = 128` + idle TTL sweep), and read-only `GET /api/call/session`.
-- **Local Transcript Persistence (`call_engine.py`)**: Completed call debriefs are appended with `0600` file permissions to `~/.local/share/zoth/voice_calls/debriefs.jsonl` (overridable via `VOICE_CALL_DATA_DIR`).
-- **4-Tool JSON-RPC 2.0 Stdio MCP Server (`mcp_server.py`)**: `agent_voice_call_status`, `agent_voice_call_voices`, `agent_voice_call_speak`, and `agent_voice_call_debriefs`.
-
----
+- **Local-first TTS pipeline (`src/agent_voice_call/tts_bridge.py`)**:
+  1. **Tier 1 — Local Kokoro (`127.0.0.1:9394/speak`)**: local neural TTS daemon when online.
+  2. **Tier 2 — Local offline `piper` / `espeak-ng`**: local CLI synthesis with `--` argument isolation so leading-dash text never breaks parsing.
+  3. **Tier 3 — Pure-Python PCM WAV fallback**: synthesizes a valid 24 kHz 16-bit mono RIFF/WAVE tone if no local TTS binary is installed.
+  4. **Opt-in cloud (`edge-tts`)**: disabled by default. Only enabled when `ZOTH_ALLOW_CLOUD_TTS=1` is set explicitly.
+- **Six voice personas**: `azoth`, `ghostbyte`, `athena`, `mercury`, `kitsune`, and `chronos`.
+- **Shareable station links**: the Share control copies a `?voice=<persona>` URL that replays the exact persona on load (unknown values ignored, one-shot apply).
+- **Dual-theme browser cockpit (`/`, `/call`)**: Ivory Light Mode and Obsidian Dark Mode (`?theme=light|dark`, `?embed=1`, header toggle), no external font CDN requests, XSS-safe DOM rendering, lazy Web Speech API mic initialization, Web Audio API WAV playback, and live persisted debrief history.
+- **Hardened loopback security (`src/agent_voice_call/server.py`)**: strict `Origin` and `Host` loopback allowlists (blocking port-suffix CSRF and DNS rebinding), `Vary: Origin`, `1 MiB` body cap (`413`), strict JSON object validation (`400`), `HEAD` 0-byte body compliance, `Path.resolve().is_relative_to()` static file containment, bounded active sessions (`MAX_ACTIVE_SESSIONS = 128` + idle TTL sweep), and read-only `GET /api/call/session`.
+- **Local transcript persistence (`src/agent_voice_call/call_engine.py`)**: completed call debriefs are appended with `0600` file permissions to `~/.local/share/zoth/voice_calls/debriefs.jsonl` (overridable via `VOICE_CALL_DATA_DIR`).
+- **4-tool JSON-RPC 2.0 stdio MCP server (`src/agent_voice_call/mcp_server.py`)**: implements the Model Context Protocol over stdin/stdout with `agent_voice_call_status`, `agent_voice_call_voices`, `agent_voice_call_speak`, and `agent_voice_call_debriefs`.
 
 ## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser cockpit<br/>127.0.0.1:8114"] --> Server["VoiceCallServer<br/>stdlib on 127.0.0.1:8114"]
+    Server --> Guard["Host + Origin guards<br/>1 MiB body cap"]
+    Server --> Manager["CallManager<br/>bounded sessions, Ollama :11434,<br/>0600 JSONL debriefs"]
+    Server --> TTS["tts_bridge<br/>Kokoro :9394 → piper/espeak-ng → PCM WAV"]
+    Manager --> Hooks["Optional hooks<br/>Signal socket, :8094, :8104"]
+    CLI["agent-voice-call mcp"] --> MCP["JSON-RPC 2.0 stdio<br/>4 tools"]
+```
 
 ```text
 Browser Cockpit (127.0.0.1:8114)
@@ -53,24 +87,7 @@ Stdio MCP Server (`agent-voice-call mcp`)
 | `VOICE_CALL_DATA_DIR` | `~/.local/share/zoth/voice_calls` | Directory for `0600` persisted debrief transcripts |
 | `SIGNAL_ACCOUNT` | *(empty)* | Optional Signal recipient for `/tmp/signal-cli.sock` debrief delivery |
 
----
-
-## Quickstart
-
-```bash
-git clone https://github.com/1nc0gn30/agent-voice-call.git
-cd agent-voice-call
-
-# Start the local loopback workstation on 127.0.0.1:8114
-python3 server.py --port 8114
-# (or: ./bin/agent-voice-call serve --port 8114)
-```
-
-Open `http://127.0.0.1:8114/` in your browser.
-
----
-
-## ZothOS CLI, Live TUI & MCP Commands
+## CLI, Live TUI & MCP Commands
 
 ```bash
 # Version & daemon health
@@ -107,8 +124,6 @@ agent-voice-call mcp
 | `agent_voice_call_speak` | Local dialogue reply + local-first WAV synthesis (`text`, `voice`, `persist`) |
 | `agent_voice_call_debriefs` | Read persisted call debriefs from `~/.local/share/zoth/voice_calls/debriefs.jsonl` |
 
----
-
 ## REST API Reference
 
 All `POST` and `/api/*` endpoints enforce loopback `Host` and `Origin` validation.
@@ -125,8 +140,6 @@ All `POST` and `/api/*` endpoints enforce loopback `Host` and `Origin` validatio
 | `POST` | `/api/call/speak` | Process utterance (`{"token": "...", "text": "...", "voice": "azoth"}`) — requires valid active token (`401` if invalid/ended) |
 | `POST` | `/api/call/end` | End session (`{"token": "..."}`), persist `0600` debrief locally, and return summary |
 
----
-
 ## Testing & Verification
 
 ```bash
@@ -136,11 +149,52 @@ PYTHONPATH=src python3 -m pytest -v tests
 ./bin/agent-voice-call-tui --status
 ```
 
----
+<details>
+<summary>Repository tree</summary>
+
+```text
+agent-voice-call/
+├── assets/hero-banner.svg
+├── banner.png
+├── bin/
+│   ├── agent-voice-call
+│   └── agent-voice-call-tui
+├── electron/main.cjs
+├── public/
+│   ├── call_app.js
+│   ├── favicon.svg
+│   ├── index.html
+│   ├── og-banner.jpg
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   ├── style.css
+│   └── wave.css
+├── server.py
+├── src/agent_voice_call/
+│   ├── __init__.py
+│   ├── call_engine.py
+│   ├── cli.py
+│   ├── mcp_server.py
+│   ├── server.py
+│   └── tts_bridge.py
+├── tests/
+│   ├── conftest.py
+│   ├── test_bind_host.py
+│   ├── test_debrief_digest.py
+│   ├── test_origin_guard.py
+│   ├── test_static_traversal.py
+│   ├── test_station_link.py
+│   └── test_voice_call.py
+├── pyproject.toml
+├── netlify.toml
+└── README.md
+```
+
+</details>
 
 ## Support & License
 
-100% free, open-access, and unlocked by default under the MIT License (zero paywalls, zero cloud egress by default).
+MIT License. Free and open access by default with no cloud egress unless explicitly opted in.
 
 - ☕ **Buy Us a Coffee (Stripe)**: [https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X](https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X)
 - ◎ **Solana Tip Address**: `GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK` (`solana:GG2eQbVh8ut1BK6j1A2tz7pSySdLpD38BgyEhGcxdXoK`)
